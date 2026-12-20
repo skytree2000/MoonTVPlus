@@ -125,10 +125,10 @@ jobs:
           append_var "NEXT_PUBLIC_VOICE_CHAT_STRATEGY" "${{ secrets.NEXT_PUBLIC_VOICE_CHAT_STRATEGY }}"
           append_var "NEXT_PUBLIC_ENABLE_OFFLINE_DOWNLOAD" "${{ secrets.NEXT_PUBLIC_ENABLE_OFFLINE_DOWNLOAD }}"
           append_var "NEXT_PUBLIC_ENABLE_SOURCE_SEARCH" "${{ secrets.NEXT_PUBLIC_ENABLE_SOURCE_SEARCH }}"
+          # PASSWORD / UPSTASH_TOKEN 不写入 wrangler.toml：已作为 Worker secret 管理，
+          # 追加进 [vars] 会在部署时把 secret 打回明文。改值请在 Cloudflare 侧更新 secret。
           append_var "USERNAME" "${{ secrets.USERNAME }}"
-          append_var "PASSWORD" "${{ secrets.PASSWORD }}"
           append_var "UPSTASH_URL" "${{ secrets.UPSTASH_URL }}"
-          append_var "UPSTASH_TOKEN" "${{ secrets.UPSTASH_TOKEN }}"
           append_var "TMDB_API_KEY" "${{ secrets.TMDB_API_KEY }}"
           append_var "TMDB_PROXY" "${{ secrets.TMDB_PROXY }}"
           append_var "TMDB_REVERSE_PROXY" "${{ secrets.TMDB_REVERSE_PROXY }}"
